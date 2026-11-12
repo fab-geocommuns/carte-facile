@@ -1,3 +1,2 @@
-@import "maplibre-gl/dist/maplibre-gl.css" layer(map);
-@import "./default.css" layer(base);
-@import "./dsfr.css" layer(dsfr);
+@import "./default.css";
+@import "./dsfr.css";

@@ -1,7 +1,8 @@
 import {
 	GeolocateControl,
 	Map as MapLibre,
-	NavigationControl
+	NavigationControl,
+	setWorkerUrl
 } from "maplibre-gl"
 import {
 	MapSelectorControl,
@@ -9,7 +10,11 @@ import {
 	SearchControl,
 	ZoomLevelControl
 } from "./index"
+import 'maplibre-gl/dist/maplibre-gl.css';
 import "./themes/styles/style.css"
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
+
+setWorkerUrl(workerUrl);
 
 // Création la carte
 const map = new MapLibre({
