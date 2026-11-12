@@ -12,7 +12,9 @@
 			"default": "./dist/carte-facile.esm.js",
 			"types": "./dist/index.d.ts"
 		},
-		"./themes/styles/style.css": "./dist/carte-facile.css"
+		"./carte-facile.css": {
+			"default": "./dist/carte-facile.css"
+		}
 	},
 	"files": [
 		"dist"
