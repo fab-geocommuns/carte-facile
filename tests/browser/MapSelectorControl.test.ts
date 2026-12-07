@@ -1,11 +1,14 @@
 import axe from "axe-core"
 import { Map as MapLibre } from "maplibre-gl"
+import "maplibre-gl/dist/maplibre-gl.css"
 import { beforeEach, describe, expect, test, vi } from "vitest"
 import { type Locator, page, userEvent } from "vitest/browser"
 import { MapSelectorControl } from "../../src"
 
 function createTestMap() {
-	document.body.innerHTML = `<div id="map"></div>`
+	// the container needs an explicit size, like in real usage: with an auto height,
+	// MapLibre's canvas and its container keep growing each other
+	document.body.innerHTML = `<div id="map" style="width: 400px; height: 400px"></div>`
 
 	const map = new MapLibre({
 		container: "map",
