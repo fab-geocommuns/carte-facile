@@ -6,36 +6,49 @@
 	gap: 1rem;
 }
 
-/* Popover panel positioning */
-[popover] {
+/* Popover panel positioning.
+   Scoped to this control ([popover] is a global attribute) and made specific enough
+   to override the margin MapLibre puts on every .maplibregl-ctrl. */
+.maplibregl-ctrl.maplibregl-ctrl-group.cartefacile-ctrl-map-selector-panel {
 	margin: 0;
 	inset: auto;
 	position-anchor: auto;
 }
+
+/* Small screens: panel centered in the viewport */
 @media screen and (width < 768px) {
-	[popover] {
+	.maplibregl-ctrl.maplibregl-ctrl-group.cartefacile-ctrl-map-selector-panel {
 		position-anchor: none;
-		inset: 50%;
-		translate: -50% 50%;
+		top: 50%;
+		left: 50%;
+		translate: -50% -50%;
 		inline-size: 80vw;
 		block-size: 90vh;
 	}
 }
-.maplibregl-ctrl-top-right [popover] {
-	inset-block-start: anchor(self-end);
-	inset-inline-end: anchor(self-start);
-}
-.maplibregl-ctrl-top-left [popover] {
-	inset-block-start: anchor(self-end);
-	inset-inline-start: anchor(self-end);
-}
-.maplibregl-ctrl-bottom-left [popover] {
-	inset-block-end: anchor(self-start);
-	inset-inline-start: anchor(self-end);
-}
-.maplibregl-ctrl-bottom-right [popover] {
-	inset-block-end: anchor(self-start);
-	inset-inline-end: anchor(self-start);
+
+/* Larger screens: the panel opens over the toggle button, in the same corner of the map */
+@media screen and (width >= 768px) {
+	.maplibregl-ctrl-top-right
+		.maplibregl-ctrl.maplibregl-ctrl-group.cartefacile-ctrl-map-selector-panel {
+		top: anchor(top);
+		right: anchor(right);
+	}
+	.maplibregl-ctrl-top-left
+		.maplibregl-ctrl.maplibregl-ctrl-group.cartefacile-ctrl-map-selector-panel {
+		top: anchor(top);
+		left: anchor(left);
+	}
+	.maplibregl-ctrl-bottom-left
+		.maplibregl-ctrl.maplibregl-ctrl-group.cartefacile-ctrl-map-selector-panel {
+		bottom: anchor(bottom);
+		left: anchor(left);
+	}
+	.maplibregl-ctrl-bottom-right
+		.maplibregl-ctrl.maplibregl-ctrl-group.cartefacile-ctrl-map-selector-panel {
+		bottom: anchor(bottom);
+		right: anchor(right);
+	}
 }
 
 .cartefacile-ctrl-map-selector-panel .cartefacile-btn--close {
