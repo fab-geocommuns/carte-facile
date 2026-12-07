@@ -74,7 +74,8 @@ Créer un conteneur html pour la carte:
 
 ```typescript
 import { mapStyles } from 'carte-facile';
-import maplibregl from 'maplibre-gl';
+import * as maplibregl from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
 import 'carte-facile/carte-facile.css'; // Import du CSS pour les composants
 
 const map = new maplibregl.Map({
@@ -82,6 +83,21 @@ const map = new maplibregl.Map({
   style: mapStyles.simple,
 });
 ```
+
+> **Avec un bundler (Vite, webpack, Next.js…) et maplibre-gl 6**, il faut indiquer à MapLibre où trouver son worker, sinon les cartes vectorielles (`simple`, `simpleOsm`, `desaturated`) ne s'affichent pas (la vue aérienne, en tuiles raster, s'affiche quand même). Ajoutez avant de créer la carte :
+>
+> ```typescript
+> // Vite
+> import { setWorkerUrl } from 'maplibre-gl';
+> import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
+> setWorkerUrl(workerUrl);
+>
+> // webpack 5+, rspack, Next.js
+> import { setWorkerUrl } from 'maplibre-gl';
+> setWorkerUrl(new URL('maplibre-gl/dist/maplibre-gl-worker.mjs', import.meta.url).toString());
+> ```
+>
+> Ce n'est pas nécessaire avec l'installation via CDN. Voir le [guide de migration de MapLibre](https://maplibre.org/maplibre-gl-js/docs/guides/v5-to-v6-migration-guide/) et la section [Installation](https://maplibre.org/maplibre-gl-js/docs/#installation) pour les autres bundlers (esbuild, Rollup, Turbopack).
 
 ### Ajouter une surcouche (overlay)
 
@@ -191,34 +207,45 @@ git clone https://github.com/fab-geocommuns/carte-facile.git
 cd carte-facile
 ```
 
-2. Installer les dépendances :
+2. Installer les dépendances (le projet utilise [pnpm](https://pnpm.io), la version est fixée dans le champ `packageManager` de `package.json`) :
 ```bash
-npm install
+pnpm install
 ```
 
-3. Lancer les tests :
+3. Lancer la page de démonstration (dossier `demo/`), avec rechargement à chaud :
 ```bash
-npm run test
+pnpm dev
 ```
 
-4. Compiler le projet :
+4. Lancer les tests :
 ```bash
-npm run build
+pnpm test
 ```
 
-> **Note**: Si vous modifiez le code source, n'oubliez pas de relancer `npm run build` pour mettre à jour le dossier `dist`. Vous pouvez aussi utiliser `npm run dev` pour un mode développement avec recompilation automatique.
+5. Compiler la librairie (génère le dossier `dist`) :
+```bash
+pnpm build
+```
+
+> **Note**: `pnpm dev` n'écrit pas dans `dist` : il sert la démo directement depuis les sources. Relancez `pnpm build` pour vérifier le résultat publié.
 
 ### Tests
 
-Les tests sont écrits avec Jest. Pour ajouter de nouveaux tests :
+Les tests sont écrits avec [Vitest](https://vitest.dev) et se répartissent en deux projets :
 
-1. Créer un fichier de test dans le dossier `tests`
-2. Utiliser la convention de nommage `*.test.ts`
-3. Lancer les tests avec `npm run test`
+- `tests/unit` : tests unitaires, exécutés dans Node.
+- `tests/browser` : tests de composants, exécutés dans un vrai navigateur (Chromium via Playwright).
+
+Pour ajouter de nouveaux tests :
+
+1. Créer un fichier `*.test.ts` dans `tests/unit` ou `tests/browser` selon le besoin
+2. Lancer les tests avec `pnpm test` (un seul passage) ou `pnpm test:watch` (mode surveillance)
+
+> **Note**: Les tests navigateur nécessitent Chromium pour Playwright. S'il n'est pas installé : `pnpm exec playwright install chromium`.
 
 ### Publication
 
-La publication sur npm est entièrement automatisée par GitHub Actions ([.github/workflows/publish.yml](.github/workflows/publish.yml)) : dès qu'une Pull Request est mergée sur `main`, le workflow exécute les tests, compile le projet, publie le package sur npm et crée un tag ainsi qu'une release GitHub (`v<version>`) — à partir de la version présente dans `package.json` à ce moment-là.
+La publication sur npm se fait via GitHub Actions ([.github/workflows/publish.yml](.github/workflows/publish.yml)) : dès qu'une Pull Request est mergée sur `main`, le workflow exécute les tests, compile le projet, publie le package sur npm et crée un tag ainsi qu'une release GitHub (`v<version>`) à partir de la version présente dans `package.json` à ce moment-là.
 
 La seule chose à faire manuellement est de mettre à jour cette version **avant** de merger :
 

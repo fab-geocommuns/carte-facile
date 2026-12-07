@@ -1,86 +1,147 @@
-.cartefacile-ctrl-map-selector-panel {
-  padding: 12px;
-  padding-bottom: 16px;
-  width: 240px;
-  box-sizing: border-box;
-  max-width: calc(100% - 20px);
-  overflow-y: auto;
-  position: absolute;
-  z-index: 1000;
-  max-height: calc(100% - 20px);
+.cartefacile-ctrl-map-selector-panel:popover-open {
+	padding: 1rem;
+	border: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+/* Popover panel positioning.
+   Scoped to this control ([popover] is a global attribute) and made specific enough
+   to override the margin MapLibre puts on every .maplibregl-ctrl. */
+.maplibregl-ctrl.maplibregl-ctrl-group.cartefacile-ctrl-map-selector-panel {
+	margin: 0;
+	inset: auto;
+	position-anchor: auto;
+}
+
+/* Small screens: panel centered in the viewport */
+@media screen and (width < 768px) {
+	.maplibregl-ctrl.maplibregl-ctrl-group.cartefacile-ctrl-map-selector-panel {
+		position-anchor: none;
+		top: 50%;
+		left: 50%;
+		translate: -50% -50%;
+		inline-size: 80vw;
+		block-size: 90vh;
+	}
+}
+
+/* Larger screens: the panel opens over the toggle button, in the same corner of the map */
+@media screen and (width >= 768px) {
+	.maplibregl-ctrl-top-right
+		.maplibregl-ctrl.maplibregl-ctrl-group.cartefacile-ctrl-map-selector-panel {
+		top: anchor(top);
+		right: anchor(right);
+	}
+	.maplibregl-ctrl-top-left
+		.maplibregl-ctrl.maplibregl-ctrl-group.cartefacile-ctrl-map-selector-panel {
+		top: anchor(top);
+		left: anchor(left);
+	}
+	.maplibregl-ctrl-bottom-left
+		.maplibregl-ctrl.maplibregl-ctrl-group.cartefacile-ctrl-map-selector-panel {
+		bottom: anchor(bottom);
+		left: anchor(left);
+	}
+	.maplibregl-ctrl-bottom-right
+		.maplibregl-ctrl.maplibregl-ctrl-group.cartefacile-ctrl-map-selector-panel {
+		bottom: anchor(bottom);
+		right: anchor(right);
+	}
 }
 
 .cartefacile-ctrl-map-selector-panel .cartefacile-btn--close {
-  margin-left: auto;
+	padding: 0.2rem;
+	margin-left: auto;
+	display: flex;
+	flex-flow: row nowrap;
+	align-items: center;
+	justify-content: end;
+	width: max-content;
+
+	&::before {
+		position: static;
+		flex: 0 0 29px;
+	}
 }
 
-.cartefacile-ctrl-map-selector-panel h3 {
-  margin-top: 0;
-  margin-bottom: 12px;
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.cartefacile-ctrl-map-selector-panel .cartefacile-ctrl-map-selector-card-list {
-  margin-bottom: 16px;
-}
-
-.cartefacile-ctrl-map-selector-panel .cartefacile-ctrl-map-selector-card-list:last-child {
-  margin-bottom: 0;
+.cartefacile-ctrl-map-selector-panel h2 {
+	margin-block-start: 0;
+	font-size: 1rem;
+	font-weight: 700;
 }
 
 .cartefacile-ctrl-map-selector-card-list {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	/* reset native <fieldset> styles */
+	border: 0;
+	margin: 0;
+	padding: 0;
+	min-inline-size: 0;
+}
+.cartefacile-ctrl-map-selector-card {
+	cursor: pointer;
+	transition:
+		border-color 0.2s ease,
+		transform 0.1s ease;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	border-radius: 4px;
+	padding: 4px 12px;
 }
 
-.cartefacile-ctrl-map-selector-card {
-  cursor: pointer;
-  transition: border-color 0.2s, transform 0.1s;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border-radius: 4px;
-  padding: 4px;
+/* Native radio/checkbox stay visible: the selected state must not rely on color alone */
+.cartefacile-ctrl-map-selector-card input {
+	flex: none;
+	margin: 0;
+	inline-size: 1.125rem;
+	block-size: 1.125rem;
+	cursor: pointer;
 }
 
 .cartefacile-ctrl-map-selector-card:hover {
-  background-color: rgb(0 0 0/5%);
+	background-color: rgb(0 0 0 / 5%);
+}
+.cartefacile-ctrl-map-selector-card:has(:focus-visible) {
+	outline: 2px solid #7b7b7b;
 }
 
-.cartefacile-ctrl-map-selector-card.active {
-  background-color: #3ea0eb60;
+.cartefacile-ctrl-map-selector-card:has(:checked) {
+	background-color: #3ea0eb60;
 }
 
 .cartefacile-ctrl-map-selector-card img {
-  width: 40px;
-  height: 40px;
-  border-radius: 4px;
-  object-fit: cover;
-  border: 2px solid #ffffff;
+	inline-size: 40px;
+	block-size: 40px;
+	border-radius: 4px;
+	object-fit: cover;
+	border: 2px solid #ffffff;
 }
 
 /* Position top-right (par défaut) */
 .cartefacile-ctrl-top-right {
-    top: 10px;
-    right: 10px;
+	top: 10px;
+	right: 10px;
 }
 
 /* Position top-left */
 .cartefacile-ctrl-top-left {
-    top: 10px;
-    left: 10px;
+	top: 10px;
+	left: 10px;
 }
 
 /* Position bottom-right */
 .cartefacile-ctrl-bottom-right {
-    bottom: 10px;
-    right: 10px;
+	bottom: 10px;
+	right: 10px;
 }
 
 /* Position bottom-left */
 .cartefacile-ctrl-bottom-left {
-    bottom: 10px;
-    left: 10px;
+	bottom: 10px;
+	left: 10px;
 }

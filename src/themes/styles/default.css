@@ -1,0 +1,16 @@
+/* apply maplibre focus style, scoped to the map */
+.maplibregl-map :focus-visible {
+	outline: none;
+	box-shadow: 0 0 2px 2px #0096ff;
+}
+
+.visually-hidden {
+	border: 0;
+	clip-path: inset(50%);
+	height: 1px;
+	margin: 0;
+	overflow: hidden;
+	position: absolute;
+	white-space: nowrap;
+	width: 1px;
+}
