@@ -16,7 +16,7 @@ jobs:
     container:
       image: mcr.microsoft.com/playwright:v1.61.0-noble
       options: --user 1001
-    # if: github.event.pull_request.merged == true
+    if: github.event.pull_request.merged == true
     steps:
       - uses: actions/checkout@v7
         with:
