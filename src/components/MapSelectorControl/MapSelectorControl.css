@@ -1,6 +1,6 @@
 .cartefacile-ctrl-map-selector-panel:popover-open {
 	padding: 1rem;
-	border-width: 1px;
+	border: 0;
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
@@ -63,6 +63,11 @@
 	display: flex;
 	flex-direction: column;
 	gap: 4px;
+	/* reset native <fieldset> styles */
+	border: 0;
+	margin: 0;
+	padding: 0;
+	min-inline-size: 0;
 }
 .cartefacile-ctrl-map-selector-card {
 	cursor: pointer;
@@ -74,12 +79,25 @@
 	gap: 12px;
 	border-radius: 4px;
 	padding: 4px;
+	position: relative;
+}
+
+/* Native input stays in the DOM for accessibility but is not displayed:
+   the selected state is shown by the card background. */
+.cartefacile-ctrl-map-selector-card input {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
 }
 
 .cartefacile-ctrl-map-selector-card:hover {
 	background-color: rgb(0 0 0 / 5%);
 }
-.cartefacile-ctrl-map-selector-card:focus-within {
+.cartefacile-ctrl-map-selector-card:has(:focus-visible) {
 	outline: 2px solid #7b7b7b;
 }
 

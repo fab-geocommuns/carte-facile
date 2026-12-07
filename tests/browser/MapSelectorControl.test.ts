@@ -83,7 +83,7 @@ describe("MapSelectorControl test suite", () => {
 
 		// styles radios
 		await expect
-			.element(page.getByRole("group", { name: "Styles", exact: true }))
+			.element(page.getByRole("group", { name: "Cartes", exact: true }))
 			.toBeInTheDocument()
 		const styles = [
 			["Simple", true],

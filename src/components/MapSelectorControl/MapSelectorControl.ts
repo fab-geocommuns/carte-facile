@@ -53,7 +53,7 @@ const TEMPLATES = {
           Fermer <span class="visually-hidden">le sélecteur de styles et surcouches</span>
       </button>
       <div>
-				<h2 id="styles-heading">Styles</h2>
+				<h2 id="styles-heading">Cartes</h2>
 				<fieldset class="cartefacile-ctrl-map-selector-card-list" aria-labelledby="styles-heading">
 				</fieldset>
 			</div>
