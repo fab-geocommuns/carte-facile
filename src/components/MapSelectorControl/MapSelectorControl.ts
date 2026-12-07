@@ -1,4 +1,9 @@
-import type { ControlPosition, IControl, MapLibreMap, StyleSpecification } from "maplibre-gl"
+import type {
+	ControlPosition,
+	IControl,
+	MapLibreMap,
+	StyleSpecification
+} from "maplibre-gl"
 import {
 	addOverlay,
 	mapOverlays,
@@ -186,7 +191,10 @@ export class MapSelectorControl implements IControl {
 					const thumbnail =
 						mapThumbnails[id as keyof typeof mapThumbnails] || ""
 					const card = this._createCard(id, title, thumbnail, "overlay", () =>
-						this._onOverlayChange(id, card.querySelector("input") as HTMLInputElement)
+						this._onOverlayChange(
+							id,
+							card.querySelector("input") as HTMLInputElement
+						)
 					)
 					container.appendChild(card)
 				})
@@ -197,10 +205,8 @@ export class MapSelectorControl implements IControl {
 		if (!this._panel) return
 		// handle close on escape key
 		this._panel.addEventListener("keydown", (event) => {
-			if (event.code === "Escape")
-				this._closePanel()
-		}
-		)
+			if (event.code === "Escape") this._closePanel()
+		})
 	}
 	/** Opening the panel is handled by the native popover API */
 	/** Closes the panel */
@@ -215,10 +221,15 @@ export class MapSelectorControl implements IControl {
 		if (!this._map || !this._panel) return
 		if (!this._selectedStyleId) {
 			const currentName = this._map.getStyle().name
-			this._selectedStyleId = this._options.styles.find((key) =>
-				Boolean(currentName) &&
-				(currentName === key || currentName === mapStyles[key].name)
-			) ?? (!currentName && this._options.styles.includes("simple") ? "simple" : undefined)
+			this._selectedStyleId =
+				this._options.styles.find(
+					(key) =>
+						Boolean(currentName) &&
+						(currentName === key || currentName === mapStyles[key].name)
+				) ??
+				(!currentName && this._options.styles.includes("simple")
+					? "simple"
+					: undefined)
 		}
 		this._panel.querySelectorAll('[data-type="style"]').forEach((card) => {
 			const cardElement = card as HTMLInputElement
@@ -233,11 +244,16 @@ export class MapSelectorControl implements IControl {
 			const overlayId = cardElement.dataset.id as OverlayType
 			const overlay = mapOverlays[overlayId]
 			if (!overlay) return
-			const variants = Object.values(overlay) as Array<{ layers?: { id: string }[] }>
-			const hasOverlay = variants.some((variant) =>
-				Array.isArray(variant?.layers) &&
-				variant.layers.length > 0 &&
-				variant.layers.every((layer) => Boolean(this._map?.getLayer(layer.id)))
+			const variants = Object.values(overlay) as Array<{
+				layers?: { id: string }[]
+			}>
+			const hasOverlay = variants.some(
+				(variant) =>
+					Array.isArray(variant?.layers) &&
+					variant.layers.length > 0 &&
+					variant.layers.every((layer) =>
+						Boolean(this._map?.getLayer(layer.id))
+					)
 			)
 			cardElement.checked = hasOverlay
 		})
@@ -252,7 +268,10 @@ export class MapSelectorControl implements IControl {
 		}
 	}
 	/** Handles style card click - changes map style */
-	private _onStyleChange(styleId: keyof typeof mapStyles, styleObj: StyleSpecification): void {
+	private _onStyleChange(
+		styleId: keyof typeof mapStyles,
+		styleObj: StyleSpecification
+	): void {
 		if (!this._map?.getContainer()) {
 			console.warn("Map is not available")
 			return
@@ -276,7 +295,6 @@ export class MapSelectorControl implements IControl {
 	}
 	/** Handles a change to the selected overlay input. */
 	private _onOverlayChange(overlayId: string, input: HTMLInputElement): void {
-
 		if (!this._map?.getContainer()) {
 			console.warn("Map is not available")
 			return

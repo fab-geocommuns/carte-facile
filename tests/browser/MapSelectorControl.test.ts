@@ -39,7 +39,7 @@ async function tabTo(locator: Locator, maxTabs = 10) {
 
 describe("MapSelectorControl test suite", () => {
 	beforeEach(async () => {
-		; ({ map, setStyleSpy, setOverlaySpy } = createTestMap())
+		;({ map, setStyleSpy, setOverlaySpy } = createTestMap())
 
 		await new Promise((resolve) => map.once("load", resolve))
 		// clean up function
@@ -134,16 +134,23 @@ describe("MapSelectorControl test suite", () => {
 	})
 
 	const layersInGroup = (group: string) =>
-		map.getStyle().layers.filter(
-			(l) => (l.metadata as Record<string, unknown> | undefined)?.["cartefacile:group"] === group,
-		)
+		map
+			.getStyle()
+			.layers.filter(
+				(l) =>
+					(l.metadata as Record<string, unknown> | undefined)?.[
+						"cartefacile:group"
+					] === group
+			)
 
 	test("overlay toggles layers on the map", async () => {
 		const box = page.getByRole("checkbox", { name: "Cadastre", exact: true })
 		await openButton.click()
 
 		await box.click()
-		await expect.poll(() => layersInGroup("cadastral_parcels").length).toBeGreaterThan(0)
+		await expect
+			.poll(() => layersInGroup("cadastral_parcels").length)
+			.toBeGreaterThan(0)
 
 		await box.click()
 		await expect.poll(() => layersInGroup("cadastral_parcels").length).toBe(0)
@@ -152,11 +159,15 @@ describe("MapSelectorControl test suite", () => {
 	test("overlay survives a style change", async () => {
 		await openButton.click()
 		await page.getByRole("checkbox", { name: "Cadastre", exact: true }).click()
-		await expect.poll(() => layersInGroup("cadastral_parcels").length).toBeGreaterThan(0)
+		await expect
+			.poll(() => layersInGroup("cadastral_parcels").length)
+			.toBeGreaterThan(0)
 
 		await page.getByRole("radio", { name: "Aérienne", exact: true }).click()
 
-		await expect.poll(() => layersInGroup("cadastral_parcels").length).toBeGreaterThan(0)
+		await expect
+			.poll(() => layersInGroup("cadastral_parcels").length)
+			.toBeGreaterThan(0)
 	})
 
 	test("button is keyboard reachable", async () => {

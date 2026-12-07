@@ -3,7 +3,7 @@
 		"target": "es2023",
 		"module": "esnext",
 		"lib": ["DOM", "ES2023"],
-		"types": ["vite/client", "geojson", "jest", "jsdom", "node"],
+		"types": ["vite/client", "geojson", "node"],
 
 		/* Bundler mode */
 		"moduleResolution": "bundler",
@@ -29,9 +29,8 @@
 		"allowSyntheticDefaultImports": true,
 		"forceConsistentCasingInFileNames": true,
 		"outDir": "dist",
-		"rootDir": "src",
 		"resolveJsonModule": true
 	},
-	"include": ["src", "test"],
+	"include": ["src", "demo"],
 	"exclude": ["node_modules", "dist", "**/*.test.ts"]
 }

@@ -1,16 +1,5 @@
-body {
-	margin: 0;
-	padding: 0;
-}
-#map {
-	position: absolute;
-	top: 0;
-	bottom: 0;
-	width: 100%;
-}
-
-/* apply maplibre focus style */
-:focus-visible {
+/* apply maplibre focus style, scoped to the map */
+.maplibregl-map :focus-visible {
 	outline: none;
 	box-shadow: 0 0 2px 2px #0096ff;
 }

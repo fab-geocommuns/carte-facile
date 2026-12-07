@@ -1,17 +1,15 @@
 /// <reference types="vitest/config" />
 
 import { resolve } from "node:path"
-import { fileURLToPath } from "node:url"
 import dts from "unplugin-dts/vite"
 import { defineConfig } from "vite"
-
-const mocksDir = fileURLToPath(new URL("./tests/__mocks__", import.meta.url))
 
 export default defineConfig({
 	oxc: {
 		exclude: [/\.js$/, /\.d\.[cm]?ts$/]
 	},
 	build: {
+		copyPublicDir: false,
 		sourcemap: true,
 		lib: {
 			entry: resolve(__dirname, "src/index.ts"),
@@ -29,7 +27,7 @@ export default defineConfig({
 					"maplibre-gl": "maplibregl"
 				}
 			},
-			plugins: [dts()]
+			plugins: [dts({ entryRoot: "src", include: ["src"] })]
 		}
 	}
 })

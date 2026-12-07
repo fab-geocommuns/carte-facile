@@ -9,12 +9,12 @@ import {
 	mapStyles,
 	SearchControl,
 	ZoomLevelControl
-} from "./index"
-import 'maplibre-gl/dist/maplibre-gl.css';
-import "./themes/styles/style.css"
-import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
+} from "../src/index"
+import "maplibre-gl/dist/maplibre-gl.css"
+import "./demo.css"
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url"
 
-setWorkerUrl(workerUrl);
+setWorkerUrl(workerUrl)
 
 // Création la carte
 const map = new MapLibre({
