@@ -91,19 +91,15 @@
 	align-items: center;
 	gap: 12px;
 	border-radius: 4px;
-	padding: 4px;
-	position: relative;
+	padding: 4px 12px;
 }
 
-/* Native input stays in the DOM for accessibility but is not displayed:
-   the selected state is shown by the card background. */
+/* Native radio/checkbox stay visible: the selected state must not rely on color alone */
 .cartefacile-ctrl-map-selector-card input {
-	position: absolute;
-	inset: 0;
-	inline-size: 100%;
-	block-size: 100%;
+	flex: none;
 	margin: 0;
-	opacity: 0;
+	inline-size: 1.125rem;
+	block-size: 1.125rem;
 	cursor: pointer;
 }
 
