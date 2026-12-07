@@ -84,6 +84,21 @@ const map = new maplibregl.Map({
 });
 ```
 
+> **Avec un bundler (Vite, webpack, Next.js…) et maplibre-gl 6**, il faut indiquer à MapLibre où trouver son worker, sinon les cartes vectorielles (`simple`, `simpleOsm`, `desaturated`) ne s'affichent pas (la vue aérienne, en tuiles raster, s'affiche quand même). Ajoutez avant de créer la carte :
+>
+> ```typescript
+> // Vite
+> import { setWorkerUrl } from 'maplibre-gl';
+> import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
+> setWorkerUrl(workerUrl);
+>
+> // webpack 5+, rspack, Next.js
+> import { setWorkerUrl } from 'maplibre-gl';
+> setWorkerUrl(new URL('maplibre-gl/dist/maplibre-gl-worker.mjs', import.meta.url).toString());
+> ```
+>
+> Ce n'est pas nécessaire avec l'installation via CDN. Voir le [guide de migration de MapLibre](https://maplibre.org/maplibre-gl-js/docs/guides/v5-to-v6-migration-guide/) et la section [Installation](https://maplibre.org/maplibre-gl-js/docs/#installation) pour les autres bundlers (esbuild, Rollup, Turbopack).
+
 ### Ajouter une surcouche (overlay)
 
 Vous pouvez ajouter une ou plusieurs surcouches (par exemple le cadastre ou les limites administratives) à votre carte :
